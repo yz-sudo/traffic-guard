@@ -1,0 +1,41 @@
+{
+  "title": "星夜飞驰",
+  "desc": "穿过五座城市的霓虹夜色，贴车闪避、跃过双车，冲刺拿双倍分。",
+  "devModel": "GPT-6.3 Astra",
+  "category": "action",
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "tags": [
+    "赛车",
+    "跑酷",
+    "飞跃",
+    "反应"
+  ],
+  "hint": "点左右换道，点中间飞跃",
+  "howto": [
+    "点画面左边或右边切换车道",
+    "点中间起跳，或对准青色跳台飞越双车",
+    "连过五组车流开启双倍冲刺",
+    "撞车后点一下再跑"
+  ],
+  "demo": {
+    "maxMs": 15000,
+    "end": "restart"
+  },
+  "modelCredits": [
+    {
+      "model": "GPT-6.3 Astra",
+      "role": "original",
+      "work": "实现五城驾驶跑酷、车流飞跃、即时回放和竖屏演示接手"
+    }
+  ],
+  "tokenExceptions": [
+    {
+      "model": "GPT-6.3 Astra",
+      "version": "v1",
+      "reason": "no-counter"
+    }
+  ]
+}
