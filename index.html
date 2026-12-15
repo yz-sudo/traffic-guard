@@ -1,76 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>别加塞！· 中国城市通勤驾驶</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>环球小司机 · World Drive</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">🚦</span>
-      <div>
-        <h1>别加塞！</h1>
-        <p>中国城市通勤驾驶 · 城市风景与安全礼让</p>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button id="muteBtn" class="icon-btn" title="音效开关 (M)" aria-label="音效开关">🔊</button>
-      <button id="helpBtn" class="icon-btn" title="玩法手册 (?)" aria-label="玩法手册">❓</button>
-      <button id="pauseBtn" class="icon-btn" title="暂停 (P)" aria-label="暂停">⏸</button>
-    </div>
-  </header>
-
-  <main class="game-wrap" id="gameWrap">
-    <canvas id="game" width="960" height="600" aria-label="驾驶员视角的城市通勤道路"></canvas>
-
-    <div class="hud" id="hud">
-      <div class="hud-top">
-        <div class="hud-card score-card">
-          <span class="hud-label">安全积分</span>
-          <strong id="scoreVal">0</strong>
-          <span class="combo" id="comboVal"></span>
-        </div>
-        <div class="hud-card city-card">
-          <div class="city-line"><span id="cityName">北京</span><small id="cityRegion">国贸 · 东三环早高峰</small></div>
-          <div class="bar goal-bar"><i id="goalFill"></i></div>
-          <span class="hud-sub" id="goalText">通勤进度 0%</span>
-        </div>
-        <div class="hud-card order-card">
-          <div class="order-head"><span class="hud-label">安全指数</span><strong id="orderVal">100</strong></div>
-          <div class="bar order-bar"><i id="orderFill"></i></div>
-          <div class="timer-line"><span class="hud-label">剩余时间</span><b id="timerVal">70s</b></div>
-        </div>
-      </div>
-      <div class="feed" id="feed"></div>
-    </div>
-
-    <div class="tools" id="tools">
-      <button class="tool drive-control" data-drive="left" id="steerLeftBtn" aria-label="向左变道">
-        <span class="tool-icon">↶</span>
-        <span class="tool-text"><b>向左变道</b><small>A / ←</small></span>
-      </button>
-      <button class="tool drive-control" data-drive="right" id="steerRightBtn" aria-label="向右变道">
-        <span class="tool-icon">↷</span>
-        <span class="tool-text"><b>向右变道</b><small>D / →</small></span>
-      </button>
-      <button class="tool drive-control brake-control" data-drive="brake" id="brakeBtn" aria-label="按住减速礼让">
-        <span class="tool-icon">🦶</span>
-        <span class="tool-text"><b>减速礼让</b><small>按住 Space</small></span>
-      </button>
-    </div>
-
-    <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
-    <div class="toast" id="toast"></div>
-  </main>
-
-  <footer class="footer">
-    <span>驾驶员视角通勤 · 看前车意图，变道或减速保持安全距离</span>
-    <span class="foot-keys">A/D 或 ←/→ 变道 · 按住 Space 礼让 · P 暂停</span>
-  </footer>
+<main id="stage" aria-label="环球小司机">
+<canvas id="view" aria-label="驾驶座视野"></canvas>
+<button id="city" title="切换城市" aria-label="打开城市选择"><canvas id="map" width="480" height="330"></canvas><span><b id="name"></b><small id="leg"></small><i>⌄</i></span></button>
+<div id="top">
+<button id="score" aria-label="成绩与行车记录"><svg viewBox="0 0 40 40"><path d="M20 2 26 13 39 16 30 25 32 38 20 32 8 38 10 25 1 16 14 13Z" fill="#ffc424" stroke="#fff3a7" stroke-width="2.2"/></svg><b id="points">0</b><span></span><i data-icon="photo"></i><b id="count">0/2</b></button>
+<button class="round" id="audio" aria-label="音效开关"></button>
+<button class="round" id="help" aria-label="驾驶指南" data-icon="book"></button>
+<button class="round" id="pause" aria-label="暂停" data-icon="pause"></button>
 </div>
+<button id="tip" aria-live="polite"></button>
+<div id="toast" role="status"></div>
+<div class="pad" id="left">
+<button data-key="left" aria-label="向左变道"><i data-icon="left"></i><kbd>←</kbd></button>
+<button data-key="right" aria-label="向右变道"><i data-icon="right"></i><kbd>→</kbd></button>
+</div>
+<div class="pad" id="right">
+<button data-key="brake"><i data-icon="brake"></i>刹车<kbd>↓</kbd></button>
+<button data-key="gas"><i data-icon="gas"></i>油门<kbd>↑</kbd></button>
+</div>
+<button id="snap" aria-label="抓拍违章"><i data-icon="photo"></i><b>抓拍</b><kbd>C</kbd></button>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+</main>
 <script src="game.js"></script>
+<script src="scenery.js"></script>
+<script src="cockpit.js"></script>
 </body>
 </html>
