@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>环球小司机 · World Drive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="环球小司机">
+<canvas id="view" aria-label="驾驶座视野"></canvas>
+<button id="city" title="切换城市" aria-label="打开城市选择"><canvas id="map" width="480" height="330"></canvas><span><b id="name"></b><small id="leg"></small><i>⌄</i></span></button>
+<div id="top">
+<button id="score" aria-label="成绩与行车记录"><svg viewBox="0 0 40 40"><path d="M20 2 26 13 39 16 30 25 32 38 20 32 8 38 10 25 1 16 14 13Z" fill="#ffc424" stroke="#fff3a7" stroke-width="2.2"/></svg><b id="points">0</b><span></span><i data-icon="photo"></i><b id="count">0/2</b></button>
+<button class="round" id="audio" aria-label="音效开关"></button>
+<button class="round" id="help" aria-label="驾驶指南" data-icon="book"></button>
+<button class="round" id="pause" aria-label="暂停" data-icon="pause"></button>
+</div>
+<button id="tip" aria-live="polite"></button>
+<div id="toast" role="status"></div>
+<div class="pad" id="left">
+<button data-key="left" aria-label="向左变道"><i data-icon="left"></i><kbd>←</kbd></button>
+<button data-key="right" aria-label="向右变道"><i data-icon="right"></i><kbd>→</kbd></button>
+</div>
+<div class="pad" id="right">
+<button data-key="brake"><i data-icon="brake"></i>刹车<kbd>↓</kbd></button>
+<button data-key="gas"><i data-icon="gas"></i>油门<kbd>↑</kbd></button>
+</div>
+<button id="snap" aria-label="抓拍违章"><i data-icon="photo"></i><b>抓拍</b><kbd>C</kbd></button>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+</main>
+<script src="game.js"></script>
+<script src="scenery.js"></script>
+<script src="cockpit.js"></script>
+</body>
+</html>

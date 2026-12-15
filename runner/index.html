@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>环球小司机 · 星夜飞驰 · 巅峰回放版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="cover" aria-label="环球小司机">
+<canvas id="world"></canvas>
+<canvas id="view" aria-label="左右换道，上滑或按空格起跳"></canvas>
+<div id="rig" aria-hidden="true"><img id="rim" src="rim.png" alt=""><img id="seal" src="rim.png" alt=""><div id="lh"><img src="glove.png" alt=""><img src="glove.png" alt=""></div><div id="rh"><img src="glove.png" alt=""><img src="glove.png" alt=""></div></div>
+<section id="title">
+<div class="mark"><svg viewBox="0 0 84 44" fill="none" stroke="#ffdc83" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"><path d="M22 38 34 7H81L68 38Z M35 8 50 26 80 8 M25 12H3l6 6h12M17 26H9l5 5"/></svg><div>环球小司机<small>WORLD DRIVE</small></div></div>
+<div class="intro">
+<div class="kicker">✦　 SKY RUN　 ✦</div>
+<h1><span>星夜</span><span>飞驰</span></h1>
+<p>左右滑动躲车，上滑飞跃车流。</p>
+<div class="coverActions"><button id="rush">飞跃开跑 <i data-icon="right"></i></button><button id="ranks"><i data-icon="cup"></i>排行榜</button></div>
+<div class="how"><span id="record"></span><button id="finishPick" aria-label="切换方向盘配色">方向盘</button></div>
+</div>
+<div class="picker">
+<div class="smallcap" id="place"></div>
+<div class="choose"><button id="prev" aria-label="上一城" data-icon="left"></button><button id="where"></button><button id="next" data-icon="right" aria-label="下一城"></button></div>
+<div id="dots"></div>
+</div>
+</section>
+<div id="city"><canvas id="map" width="480" height="330"></canvas><span><b id="name"></b><small id="leg"></small></span></div>
+<div id="top">
+<button class="round" id="audio" aria-label="音效开关"></button>
+<button class="round" id="haptic" aria-label="震动开关" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><rect x="7" y="3.5" width="10" height="17" rx="2.2"/><path d="M4 8v8m16-8v8M1 10v4m22-4v4M11 18h2"/></svg></button>
+<button class="round" id="pause" aria-label="暂停" data-icon="pause"></button>
+</div>
+<div id="tip" role="status"></div>
+<div id="toast" role="status"></div>
+<div class="raceHead"><div class="scoreline"><b id="points">0</b> 分</div>
+<div class="charge"><strong id="power">冲刺 0/5</strong><span id="fuel"></span></div></div>
+<section id="replay" hidden aria-label="精彩回放">
+<div class="timeline"><div><strong>精彩回放</strong><span id="pace"></span><time id="timeLeft"></time></div><div class="rail"><i id="playhead"></i></div></div>
+<div class="transport"><button id="skip">跳过回放</button><button id="raceAgain">再跑一次</button></div>
+</section>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+</main>
+<script src="game.js"></script>
+<script src="drive.js"></script>
+<script src="feedback.js"></script>
+<script src="highlights.js"></script>
+<script src="gestures.js"></script>
+<script src="paint.js"></script>
+<script src="optics.js"></script>
+<script src="engine.js"></script>
+<script src="streets.js"></script>
+
+<script src="illustration.js"></script>
+<script src="night.js"></script>
+<script src="coach.js"></script>
+
+<script src="cockpit.js"></script>
+</body>
+</html>
